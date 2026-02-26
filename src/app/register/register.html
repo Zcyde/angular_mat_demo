@@ -1,0 +1,78 @@
+<div class="form-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>User Registration</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="formdata" (ngSubmit)="onClickSubmit(formdata.value)">
+        
+        <mat-form-field appearance="fill">
+          <mat-label>Username</mat-label>
+          <mat-icon matPrefix>person</mat-icon> <input matInput placeholder="Enter Text" formControlName="userName">
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Email</mat-label>
+          <mat-icon matPrefix>email</mat-icon> <input matInput type="email" placeholder="Enter Email" formControlName="email"> 
+          @if (formdata.controls['email'].invalid && formdata.controls['email'].touched) {
+            <mat-error>Email is required and must be a valid email.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Password</mat-label>
+          <mat-icon matPrefix>lock</mat-icon> <input matInput type="password" placeholder="Enter Password" formControlName="password"> 
+          @if (formdata.controls['password'].invalid && formdata.controls['password'].touched) {
+            <mat-error>Password is required (min 8 characters).</mat-error>
+          }
+        </mat-form-field>
+
+        <div class="radio-group">
+          <label class="radio-label">Gender</label>
+          <mat-radio-group formControlName="gender" class="gender-radio-group">
+            <mat-radio-button value="male">Male</mat-radio-button>
+            <mat-radio-button value="female">Female</mat-radio-button>
+            <mat-radio-button value="other">Other</mat-radio-button>
+          </mat-radio-group>
+        </div>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Birth Date</mat-label>
+          <mat-icon matPrefix>calendar_today</mat-icon> <input matInput [matDatepicker]="picker" placeholder="Select a date" formControlName="birthDate">
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+
+        <div class="slider-group">
+          <label class="slider-label">Angular Skill Level: {{ formdata.get('angularSkillLevel')?.value }}</label>
+          <mat-slider [min]="minSkillLevel" [max]="maxSkillLevel" [step]="1" [discrete]="true">
+            <input matSliderThumb formControlName="angularSkillLevel">
+          </mat-slider>
+        </div>
+
+        <mat-card-actions align="end">
+          <button mat-raised-button color="primary" type="submit" [disabled]="!formdata.valid">
+            Click Here
+          </button>
+        </mat-card-actions>
+
+      </form>
+    </mat-card-content>
+
+    @if (submitted) {
+      <mat-card-footer style="padding: 20px;">
+        <p>
+           You have entered: <br>
+           Username: {{userName}} <br>
+           Email: {{email}} <br>
+           Password: {{password}} <br>
+           Gender: {{gender}} <br>
+           Address: {{address}} <br>
+           Birth Date: {{ birthDate | date: 'shortDate' }} <br>
+           Angular Skill Level: {{ angularSkillLevel }}
+        </p>
+      </mat-card-footer>
+    }
+  </mat-card>
+</div>
