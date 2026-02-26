@@ -1,5 +1,5 @@
 import { CommonModule, DatePipe } from '@angular/common';
-import { Component, inject } from '@angular/core'; // Added inject here
+import { Component, inject } from '@angular/core'; 
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -11,7 +11,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInput, MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatSliderModule } from '@angular/material/slider';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar'; // 1. Added this
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar'; 
 
 @Component({
   selector: 'app-register',
@@ -19,13 +19,12 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar'; //
     DatePipe, MatButtonModule, MatCheckboxModule, MatNativeDateModule, 
     MatDatepickerModule, MatFormFieldModule, MatInputModule, MatRadioModule, 
     MatSliderModule, CommonModule, ReactiveFormsModule, FormsModule, 
-    MatCardModule, MatSnackBarModule, MatIconModule // 2. Added this to imports array
+    MatCardModule, MatSnackBarModule, MatIconModule // 
   ],
   templateUrl: './register.html',
   styleUrl: './register.css',
 })
 export class Register {
-  // 3. Inject the Snackbar service
   private snackBar = inject(MatSnackBar);
 
   userName: string = '';
@@ -68,7 +67,6 @@ export class Register {
     this.birthDate = data.birthDate;
 
     if (this.formdata.valid) {
-      // 4. Trigger the snackbar on success
       this.snackBar.open('Registration Successful!', 'Close', {
         duration: 3000,
         verticalPosition: 'top',
@@ -76,7 +74,6 @@ export class Register {
       });
       console.log("Form Submitted!", this.formdata.value)
     } else {
-      // Trigger snackbar on failure
       this.snackBar.open('Please fill out the form correctly.', 'OK', {
         duration: 3000
       });
